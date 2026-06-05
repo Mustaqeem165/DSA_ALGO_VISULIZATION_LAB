@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List | DSA Learning</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="extraordinary">
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="back-btn"><span>←</span> BACK</a>
+            <div class="brand">
+                <h1><span></></span> DSA LEARNING</h1>
+            </div>
+            <nav class="stats-bar">
+                <a href="index.html" class="nav-link">🏠 HOME</a>
+                <a href="sorting.html" class="nav-link">📊 ALGORITHMS</a>
+                <a href="linked-list.html" class="nav-link" style="color: white;">🔗 DATA STRUCTURES</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="doc-container">
+        <!-- TITLE CARD -->
+        <div class="doc-card">
+            <div class="doc-card-header">
+                <div>
+                    <h2>Linked List - Insert at Position</h2>
+                    <div class="complexity-chip">Time Complexity: O(N)</div>
+                </div>
+                <button class="viz-launch-btn" onclick="toggleLab()">
+                    <span>▶</span> INTERACTIVE VISUALIZATION
+                </button>
+            </div>
+        </div>
+
+        <!-- CODE CARD -->
+        <div class="doc-card">
+            <div class="doc-card-header">
+                <div class="doc-section-title">Code Implementation</div>
+                <div id="active-op" style="font-size: 0.6rem; color: var(--accent-blue); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">MODE: IDLE</div>
+            </div>
+            <div class="code-block">
+                <pre id="code-snippet">// Select an operation in the lab to see C++ implementation</pre>
+            </div>
+        </div>
+
+        <!-- PROS & CONS CARD -->
+        <div class="doc-card">
+            <div class="doc-section-title">Trade-off Analysis</div>
+            <div class="diff-table-container">
+                <table class="diff-table">
+                    <thead>
+                        <tr>
+                            <th>Structural Advantages</th>
+                            <th>Inherent Disadvantages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="pro-col">
+                                <ul>
+                                    <li>Dynamic size allocation prevents memory waste</li>
+                                    <li>Efficient O(1) insertion/deletion at the head</li>
+                                    <li>Scalable structure for large datasets</li>
+                                </ul>
+                            </td>
+                            <td class="con-col">
+                                <ul>
+                                    <li>Extra memory required for pointer storage</li>
+                                    <li>No random access; requires linear traversal</li>
+                                    <li>Not cache-friendly due to non-contiguous memory</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- EXAMPLES CARD -->
+        <div class="doc-card">
+            <div class="doc-section-title">Examples</div>
+            <div class="info-box">
+                <p style="color: var(--accent-blue); font-weight: 700; margin-bottom: 10px;">Example: Insert at Position 2</p>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">To insert 15 at position 2 in list [10, 20, 30], traverse to position 1, then insert new node between nodes at positions 1 and 2.</p>
+            </div>
+        </div>
+
+        <!-- APPLICATIONS CARD -->
+        <div class="doc-card">
+            <div class="doc-section-title">Where It's Used</div>
+            <div class="info-item">Maintaining sorted lists efficiently</div>
+            <div class="info-item">Implementing Stacks and Queues</div>
+            <div class="info-item">Dynamic memory management systems</div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE LAB OVERLAY -->
+    <div id="lab-overlay">
+        <div class="lab-header">
+            <div class="brand"><h1>LAB <span>EXTRAORDINARY</span></h1></div>
+            <div class="stats-bar">
+                <div class="hud-stat">TIME <span id="time-complexity">O(1)</span></div>
+                <div class="hud-stat">LANG 
+                    <select id="lang-select" style="background:transparent; border:none; color:var(--accent-blue); font-weight:800; width:auto; padding:0;">
+                        <option value="cpp">C++</option>
+                        <option value="python">PYTHON</option>
+                    </select>
+                </div>
+            </div>
+            <div id="wasm-terminal" style="margin-left: 2rem; flex: 1; height: 40px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 4px; overflow-y: auto; padding: 5px 10px; font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--neon-green); display: none;">
+                <div style="color: var(--text-muted);">[SYSTEM] WASM Engine Standby...</div>
+            </div>
+            <button class="close-lab-btn" onclick="toggleLab()">BACK</button>
+        </div>
+        <div class="lab-body">
+            <aside class="lab-sidebar">
+                <div class="control-section">
+                    <h3>Structure</h3>
+                    <select id="list-type">
+                        <option value="singly">Singly Linked List</option>
+                        <option value="circular">Circular Linked List</option>
+                        <option value="doubly">Doubly Linked List</option>
+                    </select>
+                    <div style="margin-top: 0.8rem;">
+                        <label style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Execution Engine</label>
+                        <select id="backend-type" style="margin-top: 0.3rem;">
+                            <option value="mock">MOCK (JAVASCRIPT)</option>
+                            <option value="wasm">HIGH-PERFORMANCE (WASM)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control-section">
+                    <h3>Simulation Speed</h3>
+                    <input type="range" id="speed-control" min="100" max="2000" value="1500" style="margin-top: 0.5rem;">
+                </div>
+
+                <div class="control-section">
+                    <h3>Operations</h3>
+                    <input type="number" id="node-value" value="10" placeholder="Value">
+                    <input type="number" id="node-pos" placeholder="Index" style="margin-top: 0.5rem;">
+                    <div class="btn-grid" style="margin-top: 1rem;">
+                        <button id="insert-start">ADD HEAD</button>
+                        <button id="insert-end">ADD TAIL</button>
+                        <button id="delete-start" class="danger">DEL HEAD</button>
+                        <button id="delete-end" class="danger">DEL TAIL</button>
+                    </div>
+                    <button id="insert-pos" class="glow-btn" style="margin-top: 0.8rem;">INSERT AT INDEX</button>
+                    <button id="delete-pos" class="glow-btn danger" style="margin-top: 0.8rem;">DELETE AT INDEX</button>
+                </div>
+
+                <div class="control-section">
+                    <h3>Algorithms</h3>
+                    <div class="btn-grid">
+                        <button id="start-traversal">TRAVERSE</button>
+                        <button id="search-node">SEARCH</button>
+                    </div>
+                    <button id="reverse-list" style="margin-top: 0.8rem; width: 100%;">REVERSE LIST</button>
+                    
+                    <div style="margin-top: 1rem;">
+                        <label style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Sort Algorithm</label>
+                        <select id="sort-algo" style="margin-top: 0.3rem;">
+                            <option value="bubble">Bubble Sort (O(N²))</option>
+                            <option value="merge">Merge Sort (O(N log N))</option>
+                        </select>
+                        <button id="sort-list" class="glow-btn" style="margin-top: 0.5rem;">SORT LIST</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <button id="clear-list" style="width: 100%; border-color: var(--danger); color: var(--danger);">CLEAR ALL</button>
+                </div>
+            </aside>
+            <div class="lab-canvas-area">
+                <svg id="svg-layer" style="position:absolute; width:100%; height:100%; pointer-events:none;"></svg>
+                <div id="list-container" class="nodes-layer"></div>
+                <div id="ptr-current" class="pointer hide">CURR</div>
+                <div id="ptr-prev" class="pointer hide">PREV</div>
+                <div id="status-text" style="position:absolute; bottom:2rem; color:var(--accent-blue); font-family:monospace; font-size:0.7rem; letter-spacing:2px;">LAB ACTIVE</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4><span></></span> ABOUT DSA LEARNING</h4>
+                <p>An interactive platform designed to help students learn and understand Data Structures and Algorithms through high-fidelity visualizations and hands-on laboratory practice.</p>
+            </div>
+            <div class="footer-col">
+                <h4>ALGORITHMS</h4>
+                <ul class="footer-links">
+                    <li><a href="sorting.html?algo=bubble">Bubble Sort</a></li>
+                    <li><a href="sorting.html?algo=merge">Merge Sort</a></li>
+                    <li><a href="sorting.html?algo=quick">Quick Sort</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>QUICK LINKS</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SOCIAL PRESENCE</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem;">Connect with our developer laboratory across the web.</p>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="social-btn github"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/mustaqeem_mumtaz/" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">
+            LABORATORY OF MUHAMMAD MUSTAQEEM &copy; 2026 • EXTRAORDINARY EDITION
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function toggleLab() {
+            const overlay = document.getElementById('lab-overlay');
+            overlay.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

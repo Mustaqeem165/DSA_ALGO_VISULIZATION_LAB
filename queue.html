@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue FIFO | DSA Learning</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .queue-container {
+            display: flex; align-items: center; gap: 0.8rem;
+            min-width: 500px; height: 100px; padding: 1rem;
+            background: rgba(255,255,255,0.01);
+            border-top: 2px solid var(--border); border-bottom: 2px solid var(--border);
+            position: relative;
+        }
+        .queue-element {
+            min-width: 60px; height: 100%;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; animation: enqueueAnim 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);
+        }
+        @keyframes enqueueAnim { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="extraordinary">
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="back-btn"><span>←</span> BACK</a>
+            <div class="brand">
+                <h1><span></></span> DSA LEARNING</h1>
+            </div>
+            <nav class="stats-bar">
+                <a href="index.html" class="nav-link">🏠 HOME</a>
+                <a href="linked-list.html" class="nav-link" style="color: white;">🔗 DATA STRUCTURES</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="doc-container">
+        <div class="doc-card">
+            <div class="doc-card-header">
+                <div>
+                    <h2>Queue (First-In-First-Out)</h2>
+                    <div class="complexity-chip">Time Complexity: O(1) for Enqueue/Dequeue</div>
+                </div>
+                <button class="viz-launch-btn" onclick="toggleLab()">
+                    <span>▶</span> INTERACTIVE VISUALIZATION
+                </button>
+            </div>
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-card-header">
+                <div class="doc-section-title">Code Implementation</div>
+                <div id="active-op" style="font-size: 0.6rem; color: var(--accent-blue); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">MODE: IDLE</div>
+            </div>
+            <div class="code-block">
+                <pre id="code-snippet">// Algorithm logic will load here</pre>
+            </div>
+        </div>
+
+        <!-- PROS & CONS CARD -->
+        <div class="doc-card">
+            <div class="doc-section-title">Trade-off Analysis</div>
+            <div class="diff-table-container">
+                <table class="diff-table">
+                    <thead>
+                        <tr>
+                            <th>Structural Advantages</th>
+                            <th>Inherent Disadvantages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="pro-col">
+                                <ul>
+                                    <li>Maintains strict First-In-First-Out processing order</li>
+                                    <li>Constant time O(1) for enqueue and dequeue</li>
+                                    <li>Ideal for handling shared resources asynchronously</li>
+                                </ul>
+                            </td>
+                            <td class="con-col">
+                                <ul>
+                                    <li>Memory wastage in simple linear implementations</li>
+                                    <li>Restricted middle access; requires item removal</li>
+                                    <li>Increased logic complexity in circular variants</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAB OVERLAY -->
+    <div id="lab-overlay">
+        <div class="lab-header">
+            <div class="brand"><h1>QUEUE <span>LAB</span></h1></div>
+            <div class="stats-bar">
+                <div class="hud-stat">FRONT <span id="q-front">-1</span></div>
+                <div class="hud-stat">REAR <span id="q-rear">-1</span></div>
+                <div class="hud-stat">LANG 
+                    <select id="lang-select" style="background:transparent; border:none; color:var(--accent-blue); font-weight:800; width:auto; padding:0;">
+                        <option value="cpp">C++</option>
+                        <option value="python">PYTHON</option>
+                    </select>
+                </div>
+            </div>
+            <button class="close-lab-btn" onclick="toggleLab()">BACK</button>
+        </div>
+        <div class="lab-body">
+            <aside class="lab-sidebar">
+                <div class="control-section">
+                    <h3>Simulation Speed</h3>
+                    <input type="range" id="speed-control" min="100" max="2000" value="1500" style="margin-top: 0.5rem;">
+                </div>
+                <div class="control-section">
+                    <h3>Input</h3>
+                    <input type="number" id="element-value" value="10">
+                    <button id="enqueue-btn" class="glow-btn" style="margin-top:1rem;">ENQUEUE (REAR)</button>
+                </div>
+                <div class="control-section">
+                    <h3>Operations</h3>
+                    <button id="dequeue-btn" style="background:var(--danger); border:none; width:100%;">DEQUEUE (FRONT)</button>
+                    <div class="btn-grid" style="margin-top: 0.8rem;">
+                        <button id="queue-search">SEARCH</button>
+                        <button id="queue-sort">SORT</button>
+                    </div>
+                    <a href="circular-queue.html" style="text-decoration:none;"><button style="margin-top:0.8rem; width:100%;">CIRCULAR LAB</button></a>
+                    <button id="clear-queue" style="margin-top:0.8rem; width:100%; border-color:var(--danger); color:var(--danger);">RESET QUEUE</button>
+                </div>
+            </aside>
+            <div class="lab-canvas-area">
+                <div class="queue-container" id="queue-display">
+                    <div id="front-label" class="pointer hide" style="top:-30px;">FRONT</div>
+                    <div id="rear-label" class="pointer hide" style="bottom:-30px;">REAR</div>
+                </div>
+                <div id="status-text" style="position:absolute; bottom:2rem; color:var(--accent-blue); font-family:monospace; font-size:0.7rem; letter-spacing:2px;">LAB ACTIVE</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4><span></></span> ABOUT DSA LEARNING</h4>
+                <p>An interactive platform designed to help students learn and understand Data Structures and Algorithms through high-fidelity visualizations.</p>
+            </div>
+            <div class="footer-col">
+                <h4>STRUCTURES</h4>
+                <ul class="footer-links" style="list-style: none;">
+                    <li><a href="stack.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Stack LIFO</a></li>
+                    <li><a href="queue.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Queue FIFO</a></li>
+                    <li><a href="linked-list.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Linked Lists</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>QUICK LINKS</h4>
+                <ul class="footer-links" style="list-style: none;">
+                    <li><a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Home</a></li>
+                    <li><a href="contact.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SOCIAL PRESENCE</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem;">Connect with our developer laboratory across the web.</p>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="social-btn github"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/mustaqeem_mumtaz/" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">
+            LABORATORY OF MUHAMMAD MUSTAQEEM &copy; 2026 • EXTRAORDINARY EDITION
+        </div>
+    </footer>
+
+    <script src="assets/js/queue.js"></script>
+    <script>
+        function toggleLab() {
+            const overlay = document.getElementById('lab-overlay');
+            overlay.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

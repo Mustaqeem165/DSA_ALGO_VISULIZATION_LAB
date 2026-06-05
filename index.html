@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Visualization | Home</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="assets/js/utils.js"></script>
+</head>
+<body class="extraordinary home-mode">
+    <div class="hero-mesh"></div>
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>DSA LAB <span>EXTRAORDINARY</span></h1>
+                </a>
+            </div>
+            <div class="stats-bar">
+                <div class="hud-stat">SYSTEM <span>ACTIVE</span></div>
+                <div class="hud-stat">ENGINE <span>V5.0</span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="home-container">
+        <div class="hero">
+            <span style="font-size: 3.5rem; display: block; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px var(--neon-blue));">⚡</span>
+            <h1 class="glow-text" style="font-size: 3.5rem; letter-spacing: 8px; font-weight: 900; margin-bottom: 1rem;">ALGORITHM LAB</h1>
+            <p style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 4px; color: var(--text-muted);">Cinematic Data Structure Visualizations & High-Fidelity Logic</p>
+            
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-algorithms" placeholder="Search structures or algorithms...">
+                </div>
+            </div>
+        </div>
+        
+        <div class="cards-grid">
+            <!-- LINEAR STRUCTURES -->
+            <div class="category-header" style="grid-column: 1/-1; margin-top: 2rem;">
+                <h2 style="color: var(--neon-blue); text-align: left; border-left: 5px solid var(--neon-blue); padding-left: 1rem; font-size: 1.2rem; letter-spacing: 2px;">LINEAR DATA STRUCTURES</h2>
+            </div>
+            
+            <a href="linked-list.html" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🔗</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">LINKED LISTS</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">Animated Singly, Doubly, and Circular memory structures.</p>
+            </a>
+
+            <a href="stack.html" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🥞</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">STACK (LIFO)</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">Last-In-First-Out visualizations for recursion and states.</p>
+            </a>
+
+            <a href="queue.html" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">⏳</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">QUEUE (FIFO)</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">First-In-First-Out flows and Circular Buffer management.</p>
+            </a>
+
+            <a href="deque.html" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">↔️</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">DEQUE (DOUBLE ENDED)</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">High-flexibility queue allowing entry/exit from both ends.</p>
+            </a>
+
+            <!-- NON-LINEAR STRUCTURES -->
+            <div class="category-header" style="grid-column: 1/-1; margin-top: 3rem;">
+                <h2 style="color: var(--neon-green); text-align: left; border-left: 5px solid var(--neon-green); padding-left: 1rem; font-size: 1.2rem; letter-spacing: 2px;">NON-LINEAR STRUCTURES</h2>
+            </div>
+
+            <a href="tree.html?type=bst" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🌲</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">BST & SEARCH</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">Standard Binary Search Tree insertion and search logic.</p>
+            </a>
+
+            <a href="tree.html?type=avl" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🌳</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">AVL (BALANCED)</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">Self-balancing height-rotation mechanics visualization.</p>
+            </a>
+
+            <a href="tree.html?type=heap" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🏔️</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">BINARY HEAPS</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">Min/Max priority maintenance and Heapify animations.</p>
+            </a>
+
+            <!-- SORTING ALGORITHMS -->
+            <div class="category-header" style="grid-column: 1/-1; margin-top: 3rem;">
+                <h2 style="color: var(--neon-red); text-align: left; border-left: 5px solid var(--neon-red); padding-left: 1rem; font-size: 1.2rem; letter-spacing: 2px;">SORTING ALGORITHMS</h2>
+            </div>
+
+            <a href="sorting.html" class="card">
+                <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">📊</span>
+                <h2 style="font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.8rem;">SORTING ENGINE</h2>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">Merge, Quick, and Bubble sort with real-time complexity HUD.</p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4><span></></span> ABOUT DSA LEARNING</h4>
+                <p>An interactive platform designed to help students learn and understand Data Structures and Algorithms through high-fidelity visualizations.</p>
+            </div>
+            <div class="footer-col">
+                <h4>ALGORITHMS</h4>
+                <ul class="footer-links" style="list-style: none;">
+                    <li><a href="sorting.html?algo=bubble" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Bubble Sort</a></li>
+                    <li><a href="sorting.html?algo=merge" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Merge Sort</a></li>
+                    <li><a href="sorting.html?algo=quick" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Quick Sort</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>QUICK LINKS</h4>
+                <ul class="footer-links" style="list-style: none;">
+                    <li><a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Home</a></li>
+                    <li><a href="contact.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SOCIAL PRESENCE</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem;">Connect with our developer laboratory across the web.</p>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="social-btn github"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/mustaqeem_mumtaz/" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">
+            LABORATORY OF MUHAMMAD MUSTAQEEM &copy; 2026 • EXTRAORDINARY EDITION
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-algorithms');
+            const cards = document.querySelectorAll('.card');
+            const headers = document.querySelectorAll('.category-header');
+
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                
+                cards.forEach(card => {
+                    const title = card.querySelector('h2').textContent.toLowerCase();
+                    const desc = card.querySelector('p').textContent.toLowerCase();
+                    const isVisible = title.includes(term) || desc.includes(term);
+                    card.style.display = isVisible ? 'flex' : 'none';
+                });
+
+                // Hide headers if no cards in that category are visible
+                headers.forEach(header => {
+                    let next = header.nextElementSibling;
+                    let hasVisible = false;
+                    while (next && !next.classList.contains('category-header')) {
+                        if (next.classList.contains('card') && next.style.display !== 'none') {
+                            hasVisible = true;
+                            break;
+                        }
+                        next = next.nextElementSibling;
+                    }
+                    header.style.display = hasVisible ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

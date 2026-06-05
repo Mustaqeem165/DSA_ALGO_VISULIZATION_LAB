@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | DSA Learning</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .contact-card {
+            max-width: 600px; margin: 4rem auto; padding: 3rem;
+            text-align: center; background: var(--bg-card);
+            border-radius: 32px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(15px);
+        }
+        .contact-header h2 { font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem; font-weight: 900; }
+        .contact-item {
+            display: flex; align-items: center; gap: 1.5rem;
+            background: rgba(255,255,255,0.03); padding: 1.5rem;
+            border-radius: 20px; margin-bottom: 1.2rem;
+            border: 1px solid var(--glass-border); transition: 0.3s;
+            text-decoration: none; color: inherit;
+        }
+        .contact-item:hover { border-color: var(--accent-blue); transform: translateY(-5px); background: rgba(92, 124, 250, 0.08); }
+        .icon-box { font-size: 1.8rem; }
+        .info-box h4 { font-size: 1.1rem; color: var(--text-primary); text-align: left; margin-bottom: 4px; font-weight: 800; }
+        .info-box p { font-size: 0.85rem; color: var(--text-muted); text-align: left; }
+    </style>
+</head>
+<body class="extraordinary home-mode">
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="back-btn"><span>←</span> BACK</a>
+            <div class="brand">
+                <h1><span></></span> DSA LEARNING</h1>
+            </div>
+            <nav class="stats-bar">
+                <a href="index.html" class="nav-link">🏠 HOME</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="contact-card">
+        <div class="contact-header">
+            <h2>Get In Touch</h2>
+            <p style="color: var(--text-muted); margin-bottom: 3rem; font-size: 0.9rem; letter-spacing: 1px;">Have feedback or a specific algorithm request?</p>
+        </div>
+
+        <a href="https://github.com/Mustaqeem165" target="_blank" class="contact-item">
+            <div class="icon-box"><i class="fab fa-github"></i></div>
+            <div class="info-box">
+                <h4>GitHub Repository</h4>
+                <p>github.com/Mustaqeem165</p>
+            </div>
+        </a>
+
+        <a href="mailto:support@dsalearning.com" class="contact-item">
+            <div class="icon-box"><i class="fas fa-envelope"></i></div>
+            <div class="info-box">
+                <h4>Support Email</h4>
+                <p>support@dsalearning.com</p>
+            </div>
+        </a>
+
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+            <p style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 1.5rem; font-weight: 800;">Follow the Laboratory</p>
+            <div class="social-links" style="justify-content: center;">
+                <a href="https://github.com" target="_blank" class="social-btn github"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/mustaqeem_mumtaz/" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com" target="_blank" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://tiktok.com" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <a href="index.html" style="display:inline-block; margin-top:3rem; color:var(--accent-blue); text-decoration:none; font-weight:800; font-size:0.75rem; letter-spacing:2px; text-transform: uppercase;">← RETURN TO DASHBOARD</a>
+    </div>
+
+    <footer style="margin-top: 4rem;">
+        <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">
+            LABORATORY OF MUHAMMAD MUSTAQEEM &copy; 2026 • EXTRAORDINARY EDITION
+        </div>
+    </footer>
+</body>
+</html>
