@@ -15,8 +15,8 @@ const StackEngine = () => {
     // Document Elements
     const docTitle = document.querySelector('.doc-card h2');
     const docComplexity = document.querySelector('.complexity-chip');
-    const docPros = document.querySelector('.pc-chip.pro .pc-list');
-    const docCons = document.querySelector('.pc-chip.con .pc-list');
+    const docPros = document.querySelector('.pro-col ul');
+    const docCons = document.querySelector('.con-col ul');
 
     let stack = [];
     let isExecuting = false;

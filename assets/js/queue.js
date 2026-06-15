@@ -13,12 +13,13 @@ const QueueEngine = () => {
     const frontLabel = document.getElementById('front-label');
     const rearLabel = document.getElementById('rear-label');
     const langSelect = document.getElementById('lang-select');
+    const speedControl = document.getElementById('speed-control');
 
     // Document Elements
     const docTitle = document.querySelector('.doc-card h2');
     const docComplexity = document.querySelector('.complexity-chip');
-    const docPros = document.querySelector('.pc-chip.pro .pc-list');
-    const docCons = document.querySelector('.pc-chip.con .pc-list');
+    const docPros = document.querySelector('.pro-col ul');
+    const docCons = document.querySelector('.con-col ul');
 
     let queue = [];
     let isExecuting = false;
@@ -46,7 +47,7 @@ const QueueEngine = () => {
         }
     };
 
-    const sleep = () => new Promise(r => setTimeout(r, 2100 - (speedControl ? speedControl.value : 1500)));
+    const sleep = () => new Promise(r => setTimeout(r, 2100 - (speedControl ? parseInt(speedControl.value) : 1500)));
 
     const updateDoc = () => {
         if (!docTitle) return;
@@ -200,11 +201,13 @@ const QueueEngine = () => {
             showCode('sort');
             statusText.textContent = "Sorting queue data...";
             
+            const elements = queueDisplay.querySelectorAll('.queue-element');
+            
             // For visualization, we'll use a simple bubble sort on the elements
             for (let i = 0; i < queue.length; i++) {
                 for (let j = 0; j < queue.length - i - 1; j++) {
-                    const el1 = queueDisplay.children[j];
-                    const el2 = queueDisplay.children[j+1];
+                    const el1 = elements[j];
+                    const el2 = elements[j+1];
                     
                     el1.style.boxShadow = "0 0 20px var(--neon-blue)";
                     el2.style.boxShadow = "0 0 20px var(--neon-blue)";

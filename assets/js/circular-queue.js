@@ -11,12 +11,15 @@ const CircularQueueEngine = () => {
     const frontIdxStat = document.getElementById('f-idx');
     const rearIdxStat = document.getElementById('r-idx');
     const langSelect = document.getElementById('lang-select');
+    const speedControl = document.getElementById('speed-control');
 
     const SIZE = 8;
     let queue = new Array(SIZE).fill(null);
     let front = -1;
     let rear = -1;
     let isExecuting = false;
+
+    const sleep = () => new Promise(r => setTimeout(r, 2100 - (speedControl ? parseInt(speedControl.value) : 1500)));
 
     const CQ_CODE = {
         enqueue: {
@@ -98,7 +101,7 @@ const CircularQueueEngine = () => {
             rear = (rear + 1) % SIZE;
             queue[rear] = val;
 
-            await new Promise(r => setTimeout(r, 500));
+            await sleep();
             updateUI();
             statusText.textContent = `Enqueued ${val} at index ${rear}.`;
         } finally {
@@ -124,7 +127,7 @@ const CircularQueueEngine = () => {
                 front = (front + 1) % SIZE;
             }
 
-            await new Promise(r => setTimeout(r, 500));
+            await sleep();
             updateUI();
             statusText.textContent = `Dequeued value was ${val}.`;
         } finally {

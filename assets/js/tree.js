@@ -24,7 +24,7 @@ const TreeEngine = () => {
     // Safer initialization
     const getPCList = (id) => {
         const el = document.getElementById(id);
-        return el ? el.querySelector('.pc-list') : null;
+        return el ? el.querySelector('ul') : null;
     };
     const docPros = getPCList('doc-pros');
     const docCons = getPCList('doc-cons');
